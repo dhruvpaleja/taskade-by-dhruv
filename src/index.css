@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #18181b;
+  --color-paper: #f6f2ea;
+  --color-card: #fffdf9;
+  --color-line: #e4ded3;
+  --color-dim: #67646d;
+  --color-plum: #1c0a1a;
+  --color-mag: #cb0c9c;
+  --color-lilac: #b9a6f5;
+  --font-sans: "Geist", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+}
+
+html { -webkit-font-smoothing: antialiased; }
+body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); }
+:focus-visible { outline: 2px solid var(--color-mag); outline-offset: 3px; border-radius: 6px; }
+
+/* the soft lilac halo behind Taskade's prompt box */
+.halo { background: radial-gradient(60% 55% at 50% 45%, rgba(185,166,245,.55), rgba(246,242,234,0) 70%); }
+/* gradient-bordered prompt box, like the one on taskade.com */
+.promptbox { border: 1.5px solid transparent; background:
+  linear-gradient(var(--color-card), var(--color-card)) padding-box,
+  linear-gradient(100deg, #7dd3fc, #b9a6f5 35%, #f0abfc 65%, #fdba74) border-box; }
+.cutbar { background-image: repeating-linear-gradient(135deg, #e4ded3 0 4px, #efe9df 4px 8px); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
